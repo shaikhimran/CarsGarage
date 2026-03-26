@@ -1,0 +1,162 @@
+<div class="customer-form-page">
+  <div class="page-header">
+    <button mat-icon-button (click)="cancel()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div>
+      <h1>{{ isEditMode() ? 'Edit Customer' : 'Add New Customer' }}</h1>
+      <p>{{ isEditMode() ? 'Update customer information' : 'Enter customer and vehicle details' }}</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <span>Loading customer data...</span>
+    </div>
+  } @else {
+    <form [formGroup]="customerForm" (ngSubmit)="onSubmit()">
+      <!-- Personal Information -->
+      <mat-card class="form-card">
+        <div class="section-header">
+          <mat-icon>person</mat-icon>
+          <h2>Personal Information</h2>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>First Name</mat-label>
+            <input matInput formControlName="firstName" placeholder="Enter first name" />
+            <mat-icon matPrefix>badge</mat-icon>
+            @if (customerForm.get('firstName')?.touched && customerForm.get('firstName')?.invalid) {
+              <mat-error>{{ getErrorMessage('firstName') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Last Name</mat-label>
+            <input matInput formControlName="lastName" placeholder="Enter last name" />
+            <mat-icon matPrefix>badge</mat-icon>
+            @if (customerForm.get('lastName')?.touched && customerForm.get('lastName')?.invalid) {
+              <mat-error>{{ getErrorMessage('lastName') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email Address</mat-label>
+            <input matInput formControlName="email" placeholder="Enter email address" type="email" />
+            <mat-icon matPrefix>email</mat-icon>
+            @if (customerForm.get('email')?.touched && customerForm.get('email')?.invalid) {
+              <mat-error>{{ getErrorMessage('email') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Phone Number</mat-label>
+            <input matInput formControlName="phone" placeholder="Enter phone number" />
+            <mat-icon matPrefix>phone</mat-icon>
+            @if (customerForm.get('phone')?.touched && customerForm.get('phone')?.invalid) {
+              <mat-error>{{ getErrorMessage('phone') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-span">
+            <mat-label>Address</mat-label>
+            <textarea
+              matInput
+              formControlName="address"
+              placeholder="Enter full address"
+              rows="3"
+            ></textarea>
+            <mat-icon matPrefix>location_on</mat-icon>
+            @if (customerForm.get('address')?.touched && customerForm.get('address')?.invalid) {
+              <mat-error>{{ getErrorMessage('address') }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </mat-card>
+
+      <!-- Vehicle Information -->
+      <mat-card class="form-card">
+        <div class="section-header">
+          <mat-icon>directions_car</mat-icon>
+          <h2>Vehicle Information</h2>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Vehicle Registration</mat-label>
+            <input
+              matInput
+              formControlName="vehicleRegistration"
+              placeholder="e.g. AB12 CDE"
+              style="text-transform: uppercase"
+            />
+            <mat-icon matPrefix>confirmation_number</mat-icon>
+            @if (customerForm.get('vehicleRegistration')?.touched && customerForm.get('vehicleRegistration')?.invalid) {
+              <mat-error>{{ getErrorMessage('vehicleRegistration') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Car Make</mat-label>
+            <mat-select formControlName="carMake" placeholder="Select car make">
+              @for (make of popularMakes; track make) {
+                <mat-option [value]="make">{{ make }}</mat-option>
+              }
+            </mat-select>
+            <mat-icon matPrefix>directions_car</mat-icon>
+            @if (customerForm.get('carMake')?.touched && customerForm.get('carMake')?.invalid) {
+              <mat-error>{{ getErrorMessage('carMake') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Car Model</mat-label>
+            <input matInput formControlName="carModel" placeholder="e.g. Corolla, Civic" />
+            <mat-icon matPrefix>local_offer</mat-icon>
+            @if (customerForm.get('carModel')?.touched && customerForm.get('carModel')?.invalid) {
+              <mat-error>{{ getErrorMessage('carModel') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Car Year</mat-label>
+            <mat-select formControlName="carYear" placeholder="Select year">
+              @for (year of years; track year) {
+                <mat-option [value]="year">{{ year }}</mat-option>
+              }
+            </mat-select>
+            <mat-icon matPrefix>calendar_today</mat-icon>
+            @if (customerForm.get('carYear')?.touched && customerForm.get('carYear')?.invalid) {
+              <mat-error>{{ getErrorMessage('carYear') }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </mat-card>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button mat-stroked-button type="button" (click)="cancel()">
+          <mat-icon>close</mat-icon>
+          Cancel
+        </button>
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="saving()"
+        >
+          @if (saving()) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            <ng-container>
+              <mat-icon>{{ isEditMode() ? 'save' : 'person_add' }}</mat-icon>
+              {{ isEditMode() ? 'Update Customer' : 'Add Customer' }}
+            </ng-container>
+          }
+        </button>
+      </div>
+    </form>
+  }
+</div>

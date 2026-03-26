@@ -1,0 +1,58 @@
+# ============================================
+# .NET
+# ============================================
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild[Ll]og.*
+*.nupkg
+*.snupkg
+**/packages/*
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ============================================
+# Visual Studio / Rider
+# ============================================
+.vs/
+*.rsuser
+*.sln.iml
+.idea/
+
+# ============================================
+# Angular / Node
+# ============================================
+node_modules/
+dist/
+.angular/
+tmp/
+out-tsc/
+bazel-out/
+npm-debug.log
+yarn-error.log
+
+# ============================================
+# OS files
+# ============================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# ============================================
+# Environment / Secrets
+# ============================================
+*.env
+appsettings.Local.json
+appsettings.*.local.json

@@ -1,0 +1,59 @@
+<div class="dashboard">
+  <div class="welcome-section">
+    <h1>Welcome back, {{ userName() }}!</h1>
+    <p>Here's an overview of your garage operations.</p>
+  </div>
+
+  <div class="stats-grid">
+    @for (card of cards; track card.title; let i = $index) {
+      <mat-card class="stat-card" [style.border-left-color]="card.color">
+        <mat-card-content>
+          <div class="stat-content">
+            <div>
+              <span class="stat-label">{{ card.title }}</span>
+              <span class="stat-value">
+                @if (i === 0) { {{ totalCustomers() }} }
+                @else if (i === 1) { {{ totalCustomers() }} }
+                @else if (i === 2) { 0 }
+                @else { 0 }
+              </span>
+            </div>
+            <div class="stat-icon" [style.background]="card.bgColor">
+              <mat-icon [style.color]="card.color">{{ card.icon }}</mat-icon>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <mat-card class="action-card" (click)="goToCustomers()">
+        <mat-card-content>
+          <mat-icon>person_add</mat-icon>
+          <span>Add Customer</span>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="action-card" (click)="goToCustomers()">
+        <mat-card-content>
+          <mat-icon>search</mat-icon>
+          <span>Search Customers</span>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="action-card">
+        <mat-card-content>
+          <mat-icon>build</mat-icon>
+          <span>New Service</span>
+        </mat-card-content>
+      </mat-card>
+      <mat-card class="action-card">
+        <mat-card-content>
+          <mat-icon>receipt</mat-icon>
+          <span>Create Invoice</span>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
